@@ -3,6 +3,12 @@
 All notable changes to PickMatch. Newest first.
 Each release on GitHub uses its section from this file as release notes.
 
+## [Unreleased]
+
+### Added
+- PickMatch is in the **Microsoft Store**: https://apps.microsoft.com/detail/9PF0BD9NSW5Z. The README has the official
+  "Get it from Microsoft" badge.
+
 ## [3.1.1] - 2026-11-27
 
 ### Fixed

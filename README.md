@@ -10,9 +10,16 @@ and it copies the originals to a separate folder.
 
 Runs on **Windows**, **macOS** and **Linux**.
 
+<a href="https://apps.microsoft.com/detail/9PF0BD9NSW5Z?referrer=appbadge&mode=direct"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Get it from Microsoft"/></a>
+
 ## Download
 
-Get the latest version from [Releases](https://github.com/MedTaha4Ever/PickMatch/releases/latest):
+**Windows:** the easiest way is the [Microsoft Store](https://apps.microsoft.com/detail/9PF0BD9NSW5Z?referrer=appbadge&mode=direct).
+It installs and updates PickMatch automatically, with no security warnings.
+
+<a href="https://apps.microsoft.com/detail/9PF0BD9NSW5Z?referrer=appbadge&mode=direct"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Get it from Microsoft"/></a>
+
+Or get the latest version for any system from [Releases](https://github.com/MedTaha4Ever/PickMatch/releases/latest):
 
 | System | Installer | Or without installing |
 |---|---|---|

@@ -215,6 +215,6 @@ jobs:
             on { print }
           ' CHANGELOG.md > notes.md
           if [ ! -s notes.md ]; then echo "No CHANGELOG.md section for $VER"; exit 1; fi
-          printf '\n---\n**Downloads:** Windows setup (`.exe`), macOS (`.dmg`), Linux (`.deb`), or the `.zip` / `.tar.gz` versions below. [Install notes](https://github.com/MedTaha4Ever/PickMatch#download)\n\nPickMatch is free and open source (MIT). If it saves you time, you can [support it through Wise](https://wise.com/pay/me/medb5) ❤\n' >> notes.md
+          printf '\n---\n**Windows:** get it from the [Microsoft Store](https://apps.microsoft.com/detail/9PF0BD9NSW5Z?referrer=appbadge&mode=direct) (automatic updates), or use the downloads below.\n\n**Downloads:** Windows setup (`.exe`), macOS (`.dmg`), Linux (`.deb`), or the `.zip` / `.tar.gz` versions below. [Install notes](https://github.com/MedTaha4Ever/PickMatch#download)\n\nPickMatch is free and open source (MIT). If it saves you time, you can [support it through Wise](https://wise.com/pay/me/medb5) ❤\n' >> notes.md
           cat notes.md
           gh release edit "$GITHUB_REF_NAME" --title "PickMatch $VER" --notes-file notes.md
