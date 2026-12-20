@@ -106,7 +106,9 @@ gh run view <run id> --log-failed
    attaches the installers to the release and writes the notes from `CHANGELOG.md`.
 6. **Microsoft Store** (done by hand, there is no Store CLI or API key set up):
    - Get the packages: `gh run download <run id> -n PickMatch-store-packages -D <folder>`. This gives
-     `PickMatch_x.y.z.0_x64.msixupload` and `PickMatch_x.y.z.0_arm64.msixupload`.
+     `PickMatch_x.y.z.0_x64.msixupload` and `PickMatch_x.y.z.0_arm64.msixupload`. On the owner's connection
+     this download (128 MB) is very slow and looks hung; building the packages locally from the same commit
+     (command below, about 2 minutes) is quicker. The 3.2.0 packages were built that way.
    - In Partner Center → PickMatch → start an update → **Packages**: upload both files and remove the old ones.
      **Store listings**: paste the new "What's new" text. Submit for certification.
    - The Store rejects a package whose version is not higher than the published one.
@@ -116,7 +118,8 @@ Ask the owner before tagging or publishing: a tag creates a public release.
 
 To build the Store packages locally instead of in CI:
 `dotnet build src/PickMatch/PickMatch.csproj -c Release -p:StoreBuild=true -p:Platform=x64` (and `ARM64`); the
-result is in `src/PickMatch/AppPackages/`.
+result is in `src/PickMatch/AppPackages/`. The warning about `mspdbcmf.exe` only means no symbols package is
+made; the Store does not need it.
 
 ## Things to know
 
@@ -133,3 +136,6 @@ result is in `src/PickMatch/AppPackages/`.
   `Photos_Drop`, `Client_Drop`, `DroppedFolderAsync` in `MainWindow.xaml.cs`). It compiles for both apps; it has
   not been tried on macOS or Linux, where it depends on Uno's support for drops from the system file manager.
 - The "Copy to" folder in the footer does not accept drops yet.
+- 3.2.0 is pushed to `main` and CI passed. The Store packages are built and waiting in the owner's upload
+  folder. Still to do: the owner uploads them in Partner Center, and the `v3.2.0` tag (GitHub release) has not
+  been created, so the `[3.2.0]` link at the bottom of `CHANGELOG.md` does not work until it is.
