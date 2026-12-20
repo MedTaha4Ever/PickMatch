@@ -33,7 +33,7 @@ Your files are never changed or overwritten, and nothing is uploaded: PickMatch 
 Free and open source: https://github.com/MedTaha4Ever/PickMatch
 
 ## What's new in this version
-First release in the Microsoft Store.
+You can now drag a folder from File Explorer onto the Photos or Client picks card to choose it. Dropping a picture uses the folder it is in.
 
 ## Product features (one per line)
 Finds the original RAW/JPG of each photo your client picked

@@ -5,7 +5,11 @@ Each release on GitHub uses its section from this file as release notes.
 
 ## [Unreleased]
 
+## [3.2.0] - 2026-12-20
+
 ### Added
+- Drag a folder from a file manager onto the **Photos** or **Client picks** card to choose it. Dropping a picture
+  uses the folder it is in.
 - PickMatch is in the **Microsoft Store**: https://apps.microsoft.com/detail/9PF0BD9NSW5Z. The README has the official
   "Get it from Microsoft" badge.
 
@@ -61,6 +65,7 @@ Each release on GitHub uses its section from this file as release notes.
 - First version (TahaCull): matches client-picked pictures to CR3 files by file name, name written on the picture
   (Windows OCR) or image similarity, then copies the confirmed CR3 files.
 
+[3.2.0]: https://github.com/MedTaha4Ever/PickMatch/releases/tag/v3.2.0
 [3.1.1]: https://github.com/MedTaha4Ever/PickMatch/releases/tag/v3.1.1
 [3.1.0]: https://github.com/MedTaha4Ever/PickMatch/releases/tag/v3.1.0
 [3.0.0]: https://github.com/MedTaha4Ever/PickMatch/releases/tag/v3.0.0
