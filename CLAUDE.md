@@ -96,11 +96,18 @@ gh run view <run id> --log-failed
 
 ## Releasing
 
+**Owner's standing rule (2026-12-20): every release goes to GitHub and to the Microsoft Store with the same
+version number.** When the owner asks for a release, the agent does all of it without asking again: prepares
+the version, publishes the GitHub release (the tag), builds the Store packages into the upload folder, and
+gives the owner the "What's new" text to paste into the Store. The only step left to the owner is the upload
+in Partner Center. Do not release one without the other.
+
 1. Move the `## [Unreleased]` entries in `CHANGELOG.md` into a new `## [x.y.z] - yyyy-mm-dd` section and add
    the link line at the bottom of the file.
 2. Set the version in **both** `Directory.Build.props` (`<Version>x.y.z</Version>`) and
    `src/PickMatch/Package.appxmanifest` (`Version="x.y.z.0"`).
-3. Update "What's new in this version" in `store/listing.md`.
+3. Update "What's new in this version" in `store/listing.md`. It is the changelog section rewritten as plain
+   text (the Store shows no Markdown, 1500 characters at most), and only what a Windows user sees.
 4. Commit as `Version x.y.z`, push, and wait for CI to pass.
 5. **GitHub release** (all systems): `git tag vx.y.z && git push origin vx.y.z`. CI builds everything again,
    attaches the installers to the release and writes the notes from `CHANGELOG.md`.
@@ -112,9 +119,12 @@ gh run view <run id> --log-failed
    - In Partner Center → PickMatch → start an update → **Packages**: upload both files and remove the old ones.
      **Store listings**: paste the new "What's new" text. Submit for certification.
    - The Store rejects a package whose version is not higher than the published one.
-   - On the owner's machine the upload files are kept in `G:\Dev\PickMatch Store upload` (outside the repository).
-
-Ask the owner before tagging or publishing: a tag creates a public release.
+   - On the owner's machine the upload files are kept in `G:\Dev\PickMatch Store upload` (outside the
+     repository). Put both new packages there and copy `store/listing.md` over `Store listing.md`.
+7. Check the release: `gh release view vx.y.z` should show the title `PickMatch x.y.z`, the notes and 12 files
+   (Windows 4, macOS 4, Linux 4).
+8. Finish by giving the owner, in the chat: the link to the GitHub release, the names of the two package
+   files, and the "What's new" text ready to paste.
 
 To build the Store packages locally instead of in CI:
 `dotnet build src/PickMatch/PickMatch.csproj -c Release -p:StoreBuild=true -p:Platform=x64` (and `ARM64`); the
@@ -136,6 +146,5 @@ made; the Store does not need it.
   `Photos_Drop`, `Client_Drop`, `DroppedFolderAsync` in `MainWindow.xaml.cs`). It compiles for both apps; it has
   not been tried on macOS or Linux, where it depends on Uno's support for drops from the system file manager.
 - The "Copy to" folder in the footer does not accept drops yet.
-- 3.2.0 is pushed to `main` and CI passed. The Store packages are built and waiting in the owner's upload
-  folder. Still to do: the owner uploads them in Partner Center, and the `v3.2.0` tag (GitHub release) has not
-  been created, so the `[3.2.0]` link at the bottom of `CHANGELOG.md` does not work until it is.
+- 3.2.0 is released on GitHub (tag `v3.2.0`). The Store packages are built and waiting in the owner's upload
+  folder; the owner uploads them in Partner Center.
