@@ -44,6 +44,8 @@ pictures). Remove it with `sudo apt remove pickmatch`.
 
 1. **Photos**: the shoot folder. All subfolders are searched (e.g. `Wedding/cr3`, `Wedding/Compressed`).
 2. **Client picks**: the folder with the pictures the client sent.
+
+   For both, select **Choose folder** or drag the folder from your file manager onto the card.
 3. **Find originals**. For each client picture, PickMatch tries:
    - the **file name** (e.g. `DSC_1234 (1).jpg`)
    - a **file name written on the picture** (gallery or screenshot labels), read with text recognition

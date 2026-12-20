@@ -12,6 +12,7 @@ using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Imaging;
 using PickMatch.Core;
 using System.Runtime.InteropServices.WindowsRuntime;
+using Windows.ApplicationModel.DataTransfer;
 using Windows.Graphics;
 using Windows.System;
 
@@ -156,6 +157,49 @@ public sealed partial class MainWindow : Window
     async void PickClient_Click(object sender, RoutedEventArgs e)
     {
         if (await PickFolderAsync() is { } f) SetClient(f);
+    }
+
+    void Folder_DragOver(object sender, DragEventArgs e)
+    {
+        if (!e.DataView.Contains(StandardDataFormats.StorageItems)) return;
+        e.AcceptedOperation = DataPackageOperation.Link;
+        if (e.DragUIOverride is { } ui) ui.Caption = "Use this folder";
+    }
+
+    async void Photos_Drop(object sender, DragEventArgs e)
+    {
+        if (await DroppedFolderAsync(e) is { } f) SetPhotos(f);
+    }
+
+    async void Client_Drop(object sender, DragEventArgs e)
+    {
+        if (await DroppedFolderAsync(e) is { } f) SetClient(f);
+    }
+
+    async Task<string?> DroppedFolderAsync(DragEventArgs e)
+    {
+        // The dropped data is only readable after an await while the deferral is held.
+        var deferral = e.GetDeferral();
+        try
+        {
+            if (!e.DataView.Contains(StandardDataFormats.StorageItems)) return null;
+            var paths = (await e.DataView.GetStorageItemsAsync()).Select(i => i.Path).Where(p => !string.IsNullOrEmpty(p)).ToList();
+            // A dropped picture stands for the folder it is in.
+            var folder = paths.FirstOrDefault(Directory.Exists)
+                ?? paths.Where(File.Exists).Select(Path.GetDirectoryName).FirstOrDefault(d => d != null);
+            if (folder == null)
+                ShowInfo(InfoBarSeverity.Warning, "Not a folder on this computer", "Drop a folder from a disk, not from a phone, a ZIP file or an online location.");
+            return folder;
+        }
+        catch (Exception ex)
+        {
+            ShowInfo(InfoBarSeverity.Error, "Couldn't use the dropped folder", ex.Message);
+            return null;
+        }
+        finally
+        {
+            deferral.Complete();
+        }
     }
 
     void SetClient(string f)

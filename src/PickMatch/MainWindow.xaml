@@ -29,7 +29,8 @@
         <StackPanel Grid.Row="1" Padding="24,4,24,8" Spacing="4" MaxWidth="1400">
             <Grid MinHeight="68" Padding="16,12" ColumnSpacing="16" CornerRadius="{ThemeResource ControlCornerRadius}"
                   Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                  BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                  BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1"
+                  AllowDrop="True" DragOver="Folder_DragOver" Drop="Photos_Drop">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
@@ -45,7 +46,8 @@
             </Grid>
             <Grid MinHeight="68" Padding="16,12" ColumnSpacing="16" CornerRadius="{ThemeResource ControlCornerRadius}"
                   Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                  BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                  BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1"
+                  AllowDrop="True" DragOver="Folder_DragOver" Drop="Client_Drop">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
@@ -112,7 +114,7 @@
                 <TextBlock TextAlignment="Center" TextWrapping="Wrap" Style="{StaticResource BodyStrongTextBlockStyle}"
                            Text="Find the originals of the client's picks" />
                 <TextBlock TextAlignment="Center" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                           Text="Choose the photos folder and the client's pictures, then select Find originals. Check each pair, then copy the confirmed photos." />
+                           Text="Choose the photos folder and the client's pictures, or drag the folders onto the cards above, then select Find originals. Check each pair, then copy the confirmed photos." />
                 <HyperlinkButton HorizontalAlignment="Center" Margin="0,24,0,0" NavigateUri="https://wise.com/pay/me/medb5"
                                  ToolTipService.ToolTip="PickMatch is free and open source. Donations help keep it going.">
                     <StackPanel Orientation="Horizontal" Spacing="8">
